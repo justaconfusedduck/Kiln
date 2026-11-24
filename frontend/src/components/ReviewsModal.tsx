@@ -1,0 +1,176 @@
+import { useEffect, useState } from "react";
+import { Star, X } from "lucide-react";
+import { api, ReviewSummary } from "../api";
+
+interface Props {
+  kind: "restaurant" | "dish";
+  targetId: number;
+  title: string;
+  token: string | null;
+  canSubmit?: boolean;
+  onClose: () => void;
+  onRequireLogin: () => void;
+  onUpdated: () => void;
+}
+
+export default function ReviewsModal({
+  kind,
+  targetId,
+  title,
+  token,
+  canSubmit = false,
+  onClose,
+  onRequireLogin,
+  onUpdated,
+}: Props) {
+  const [data, setData] = useState<ReviewSummary | null>(null);
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const req =
+      kind === "restaurant"
+        ? api.getRestaurantReviews(targetId)
+        : api.getDishReviews(targetId);
+    req.then(setData).catch((e) => setError(e.message));
+  }, [kind, targetId]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!token) {
+      onClose();
+      onRequireLogin();
+      return;
+    }
+    setSaving(true);
+    setError(null);
+    try {
+      const updated =
+        kind === "restaurant"
+          ? await api.submitRestaurantReview(token, targetId, rating, comment)
+          : await api.submitDishReview(token, targetId, rating, comment);
+      setData(updated);
+      setComment("");
+      onUpdated();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to save review");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+      <div className="w-full max-w-lg rounded-xl bg-white p-5 shadow-xl space-y-4 max-h-[85vh] flex flex-col">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700">
+              {kind === "restaurant" ? "Restaurant Reviews" : "Dish Reviews"}
+            </span>
+            <h3 className="text-lg font-bold text-stone-900">{title}</h3>
+            {data && (
+              <div className="flex items-center gap-1.5 text-xs text-stone-600 mt-0.5">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
+                <span>
+                  {data.avg_rating !== null
+                    ? `${data.avg_rating} / 5 (${data.count} review${data.count === 1 ? "" : "s"})`
+                    : "No reviews yet"}
+                </span>
+              </div>
+            )}
+          </div>
+          <button
+            onClick={onClose}
+            className="rounded p-1 text-stone-500 hover:bg-stone-100"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {canSubmit ? (
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-lg border border-stone-200 bg-stone-50 p-3 space-y-2.5"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-medium text-stone-700">
+                Your rating:
+              </span>
+              <div className="flex gap-1">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => setRating(n)}
+                    className="p-0.5"
+                  >
+                    <Star
+                      className={`h-5 w-5 ${
+                        n <= rating
+                          ? "fill-amber-400 text-amber-500"
+                          : "text-stone-300"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+            <textarea
+              rows={2}
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              placeholder={
+                kind === "restaurant"
+                  ? "Share ambience, seating, or service feedback..."
+                  : "Share taste, portion, or macro feedback for this dish..."
+              }
+              className="w-full rounded border border-stone-300 bg-white px-2.5 py-1.5 text-xs"
+            />
+            {error && <p className="text-xs text-red-600">{error}</p>}
+            <button
+              type="submit"
+              disabled={saving}
+              className="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+            >
+              {saving ? "Saving..." : "Submit Review"}
+            </button>
+          </form>
+        ) : (
+          <div className="rounded-lg bg-stone-50 border border-stone-200 px-3 py-2 text-xs text-stone-600">
+            Ratings are verified: order this{" "}
+            {kind === "restaurant" ? "restaurant" : "dish"} first, then rate it
+            from <strong>History &amp; Picks</strong>.
+          </div>
+        )}
+
+        <div className="overflow-y-auto flex-1 space-y-2 pr-1">
+          {data?.reviews.length === 0 && (
+            <p className="text-xs text-stone-500 py-4 text-center">
+              Be the first to leave a review.
+            </p>
+          )}
+          {data?.reviews.map((r) => (
+            <div
+              key={r.id}
+              className="rounded-lg border border-stone-100 p-3 space-y-1 text-xs"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-medium text-stone-800">
+                  {r.user_email}
+                </span>
+                <span className="inline-flex items-center gap-1 font-semibold text-amber-600">
+                  <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
+                  {r.rating}/5
+                </span>
+              </div>
+              {r.comment && <p className="text-stone-600">{r.comment}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
