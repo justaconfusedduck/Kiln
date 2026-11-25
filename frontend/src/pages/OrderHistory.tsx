@@ -100,29 +100,38 @@ export default function OrderHistory({
     : 0;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
+      <div>
+        <div className="eyebrow text-[#6E1D2F] mb-1.5">
+          Your dining ledger · verified ratings
+        </div>
+        <h1 className="text-4xl font-medium tracking-[-0.03em] text-[#1A1514]">
+          History &amp; picks.
+        </h1>
+      </div>
+
       <form
         onSubmit={savePrefs}
-        className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm space-y-3"
+        className="bg-white border border-[#E5DDD2] p-6 space-y-5"
       >
-        <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-sm">
-            Saved Dietary & Goal Profile
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5DDD2] pb-3">
+          <h3 className="text-lg font-medium tracking-[-0.02em]">
+            Saved dietary &amp; goal profile
           </h3>
           <button
             type="submit"
-            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700"
+            className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#6E1D2F] px-4 py-2 text-xs font-medium text-[#FAF6F0] hover:bg-[#531423] cursor-pointer transition"
           >
-            <Save className="h-3.5 w-3.5" /> Save Profile
+            <Save className="h-3.5 w-3.5" aria-hidden="true" /> Save profile
           </button>
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs">
-          <label className="space-y-1">
-            <span className="text-stone-600">Diet</span>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 text-xs">
+          <label className="space-y-1.5">
+            <span className="eyebrow block text-[#6B5E57]">Diet</span>
             <select
               value={diet}
               onChange={(e) => setDiet(e.target.value)}
-              className="w-full rounded border px-2.5 py-1.5 text-sm"
+              className="w-full rounded-[2px] border border-[#E5DDD2] bg-[#FAF6F0]/60 px-3 py-2 text-sm focus:border-[#6E1D2F] focus:outline-none"
             >
               <option value="any">Any</option>
               <option value="veg">Veg</option>
@@ -131,22 +140,26 @@ export default function OrderHistory({
               <option value="gluten_free">Gluten-Free</option>
             </select>
           </label>
-          <label className="space-y-1">
-            <span className="text-stone-600">Min Protein Target (g, est.)</span>
+          <label className="space-y-1.5">
+            <span className="eyebrow block text-[#6B5E57]">
+              Min protein target (g, est.)
+            </span>
             <input
               type="number"
               value={minProtein}
               onChange={(e) => setMinProtein(Number(e.target.value))}
-              className="w-full rounded border px-2.5 py-1.5 text-sm"
+              className="w-full rounded-[2px] border border-[#E5DDD2] bg-[#FAF6F0]/60 px-3 py-2 text-sm focus:border-[#6E1D2F] focus:outline-none"
             />
           </label>
-          <label className="space-y-1">
-            <span className="text-stone-600">Max Dish Budget (₹)</span>
+          <label className="space-y-1.5">
+            <span className="eyebrow block text-[#6B5E57]">
+              Max dish budget (₹)
+            </span>
             <input
               type="number"
               value={budgetRs}
               onChange={(e) => setBudgetRs(Number(e.target.value))}
-              className="w-full rounded border px-2.5 py-1.5 text-sm"
+              className="w-full rounded-[2px] border border-[#E5DDD2] bg-[#FAF6F0]/60 px-3 py-2 text-sm focus:border-[#6E1D2F] focus:outline-none"
             />
           </label>
         </div>
@@ -157,6 +170,7 @@ export default function OrderHistory({
               <button
                 key={a}
                 type="button"
+                aria-pressed={active}
                 onClick={() =>
                   setExcluded((prev) =>
                     prev.includes(a)
@@ -164,10 +178,10 @@ export default function OrderHistory({
                       : [...prev, a]
                   )
                 }
-                className={`rounded-full px-2.5 py-0.5 border ${
+                className={`rounded-[2px] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.1em] border cursor-pointer transition ${
                   active
-                    ? "bg-red-600 text-white border-red-600"
-                    : "bg-stone-50 text-stone-700 border-stone-300"
+                    ? "bg-[#6E1D2F] text-[#FAF6F0] border-[#6E1D2F]"
+                    : "bg-[#FAF6F0] text-[#1A1514] border-[#E5DDD2] hover:border-[#6E1D2F]"
                 }`}
               >
                 {active ? `No ${a}` : a}
@@ -175,68 +189,57 @@ export default function OrderHistory({
             );
           })}
         </div>
-        {msg && <p className="text-xs text-emerald-800">{msg}</p>}
+        {msg && <p className="text-xs text-[#2E6B4E]">{msg}</p>}
       </form>
 
       {compare && <RecommendationCompare data={compare} />}
 
       {compare && recent7.length > 0 && (
-        <section className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
-          <h3 className="font-semibold text-sm mb-2">
-            Rolling Last {recent7.length}-Order Averages (Est.)
-          </h3>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 text-xs">
-            <div className="rounded-lg bg-stone-50 p-2.5">
-              <div className="text-stone-500">Avg Spend</div>
-              <div className="text-base font-semibold">
-                {formatRupees(avgSpend)}
+        <section className="bg-white border border-[#E5DDD2] p-6 space-y-4">
+          <div className="eyebrow text-[#6B5E57]">
+            Rolling last {recent7.length}-order averages (est.)
+          </div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+            {[
+              ["Avg Spend", formatRupees(avgSpend)],
+              ["Est. Calories", `${compare.recent_avg_nutrients.calories} kcal`],
+              ["Est. Protein", `${compare.recent_avg_nutrients.protein_g} g`],
+              ["Est. Carbs", `${compare.recent_avg_nutrients.carbs_g} g`],
+              ["Est. Fiber", `${compare.recent_avg_nutrients.fiber_g} g`],
+            ].map(([label, val]) => (
+              <div
+                key={label}
+                className="bg-[#FAF6F0] border border-[#E5DDD2] p-3.5"
+              >
+                <div className="text-[11px] text-[#6B5E57]">{label}</div>
+                <div className="text-lg font-medium tracking-[-0.02em] text-[#1A1514] mt-0.5">
+                  {val}
+                </div>
               </div>
-            </div>
-            <div className="rounded-lg bg-stone-50 p-2.5">
-              <div className="text-stone-500">Est. Calories</div>
-              <div className="text-base font-semibold">
-                {compare.recent_avg_nutrients.calories} kcal
-              </div>
-            </div>
-            <div className="rounded-lg bg-stone-50 p-2.5">
-              <div className="text-stone-500">Est. Protein</div>
-              <div className="text-base font-semibold">
-                {compare.recent_avg_nutrients.protein_g} g
-              </div>
-            </div>
-            <div className="rounded-lg bg-stone-50 p-2.5">
-              <div className="text-stone-500">Est. Carbs</div>
-              <div className="text-base font-semibold">
-                {compare.recent_avg_nutrients.carbs_g} g
-              </div>
-            </div>
-            <div className="rounded-lg bg-stone-50 p-2.5">
-              <div className="text-stone-500">Est. Fiber</div>
-              <div className="text-base font-semibold">
-                {compare.recent_avg_nutrients.fiber_g} g
-              </div>
-            </div>
+            ))}
           </div>
         </section>
       )}
 
-      <section className="space-y-3">
-        <h3 className="flex items-center gap-2 text-lg font-semibold">
-          <History className="h-5 w-5 text-emerald-600" /> Order History (
-          {orders.length})
-        </h3>
-        <div className="space-y-3">
+      <section className="space-y-4">
+        <div className="flex items-center gap-2 border-b border-[#E5DDD2] pb-3">
+          <History className="h-4 w-4 text-[#6E1D2F]" aria-hidden="true" />
+          <h3 className="text-2xl font-medium tracking-[-0.025em]">
+            Order history ({orders.length})
+          </h3>
+        </div>
+        <div className="space-y-4">
           {orders.map((o) => (
             <div
               key={o.id}
-              className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm space-y-2"
+              className="bg-white border border-[#E5DDD2] p-5 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className="font-semibold">
+                <span className="font-medium text-[#1A1514]">
                   Order #{o.id} · {o.restaurant_name}
                   {o.booking_id ? ` (Booking #${o.booking_id} pre-order)` : ""}
                 </span>
-                <div className="flex items-center gap-3 text-xs text-stone-500">
+                <div className="flex items-center gap-3 text-xs text-[#6B5E57]">
                   <button
                     onClick={() =>
                       setReviewTarget({
@@ -245,31 +248,31 @@ export default function OrderHistory({
                         title: o.restaurant_name,
                       })
                     }
-                    className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 font-medium text-amber-800 hover:bg-amber-100"
+                    className="inline-flex items-center gap-1 rounded-[2px] border border-[#E5DDD2] bg-[#FAF6F0] px-2.5 py-1 font-medium text-[#1A1514] hover:border-[#6E1D2F] cursor-pointer"
                   >
-                    <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
-                    Rate Restaurant
+                    <Star className="h-3 w-3 fill-[#C5A059] text-[#C5A059]" />
+                    Rate restaurant
                   </button>
                   <span>
                     {new Date(o.created_at).toLocaleString()} ·{" "}
-                    <strong className="text-stone-900">
+                    <strong className="text-[#1A1514]">
                       {formatRupees(o.total_price_paise)}
                     </strong>
                   </span>
                 </div>
               </div>
-              <div className="text-xs text-stone-600">
+              <div className="text-xs text-[#6B5E57]">
                 Total Est. {o.total_nutrients_snapshot.calories} kcal ·{" "}
                 {o.total_nutrients_snapshot.protein_g}g P ·{" "}
                 {o.total_nutrients_snapshot.carbs_g}g C ·{" "}
                 {o.total_nutrients_snapshot.fat_g}g F ·{" "}
                 {o.total_nutrients_snapshot.fiber_g}g Fib
               </div>
-              <ul className="divide-y divide-stone-100 text-xs">
+              <ul className="divide-y divide-[#E5DDD2] text-xs">
                 {o.items.map((it) => (
                   <li
                     key={it.id}
-                    className="flex flex-wrap items-center justify-between gap-2 py-1.5"
+                    className="flex flex-wrap items-center justify-between gap-2 py-2"
                   >
                     <span>
                       {it.quantity}× <strong>{it.snapshot.dish_name}</strong> (
@@ -287,13 +290,15 @@ export default function OrderHistory({
                               title: it.snapshot.dish_name,
                             })
                           }
-                          className="inline-flex items-center gap-1 rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800 hover:bg-amber-100"
+                          className="inline-flex items-center gap-1 rounded-[2px] border border-[#E5DDD2] bg-[#FAF6F0] px-2 py-0.5 text-[11px] font-medium text-[#1A1514] hover:border-[#6E1D2F] cursor-pointer"
                         >
-                          <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
-                          Rate Dish
+                          <Star className="h-3 w-3 fill-[#C5A059] text-[#C5A059]" />
+                          Rate dish
                         </button>
                       )}
-                      <span>{formatRupees(it.snapshot.unit_price_paise)}</span>
+                      <span className="font-medium">
+                        {formatRupees(it.snapshot.unit_price_paise)}
+                      </span>
                     </span>
                   </li>
                 ))}

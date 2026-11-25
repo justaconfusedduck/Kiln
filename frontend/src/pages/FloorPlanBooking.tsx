@@ -222,7 +222,7 @@ export default function FloorPlanBooking({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm flex flex-wrap items-end justify-between gap-4">
+      <div className="bg-white border border-[#E5DDD2] p-5 flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-wrap gap-3">
           {!hideRestaurantSwitcher && (
             <label className="text-xs space-y-1">
@@ -586,7 +586,7 @@ export default function FloorPlanBooking({
           </div>
           <button
             onClick={handleBook}
-            className="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+            className="rounded-[2px] bg-[#6E1D2F] px-5 py-2 text-sm font-medium text-[#FAF6F0] hover:bg-[#531423] cursor-pointer transition"
           >
             Confirm Booking
           </button>

@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8000";
+const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8000";
 
 export interface Nutrients {
   calories: number;
@@ -70,6 +70,7 @@ export interface Dish {
 
 export interface User {
   id: number;
+  username: string;
   email: string;
   role: "diner" | "admin";
   restaurant_id: number | null;
@@ -313,10 +314,10 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ email, password }),
     }),
-  register: (email: string, password: string) =>
+  register: (username: string, email: string, password: string) =>
     request<{ access_token: string; user: User }>("/api/auth/register", {
       method: "POST",
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ username, email, password }),
     }),
   me: (token: string) => request<User>("/api/auth/me", {}, token),
   getRestaurants: () => request<Restaurant[]>("/api/restaurants"),

@@ -103,18 +103,18 @@ export default function FloorPlanCanvas({
   );
 
   return (
-    <div className="rounded-xl border border-stone-200 bg-white p-3 shadow-sm">
+    <div className="bg-white border border-[#E5DDD2] p-4">
       <svg
         ref={svgRef}
         viewBox="0 0 800 500"
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        className="w-full h-auto rounded-lg bg-stone-50 border border-stone-200 select-none touch-none"
+        className="w-full h-auto bg-[#FAF6F0] border border-[#E5DDD2] select-none touch-none"
       >
-        <text x="16" y="20" fontSize="11" fill="#78716c">
+        <text x="16" y="20" fontSize="11" fill="#6B5E57">
           {adminMode
             ? "Admin Layout Editor — drag tables, zones, windows, or doors; click any item to edit"
-            : "Click an available (green) table to reserve"}
+            : "Click an available (sage) table to reserve"}
         </text>
 
         {/* Layer 1: Under Roof & Open Roof Zones */}

@@ -304,6 +304,7 @@ def seed_db(db: Session) -> None:
         restro_map[slug] = r
         admins.append(
             User(
+                username=f"{name.split()[0]} Admin",
                 email=admin_email,
                 password_hash=hash_password("admin123"),
                 role="admin",
@@ -314,6 +315,7 @@ def seed_db(db: Session) -> None:
 
     # 2. Diners
     diner1 = User(
+        username="Arjun Mehta",
         email="diner@demo.local",
         password_hash=hash_password("diner123"),
         role="diner",
@@ -326,6 +328,7 @@ def seed_db(db: Session) -> None:
         },
     )
     diner2 = User(
+        username="Priya Sharma",
         email="priya@demo.local",
         password_hash=hash_password("diner123"),
         role="diner",
@@ -337,6 +340,7 @@ def seed_db(db: Session) -> None:
         },
     )
     diner3 = User(
+        username="Rohan Nair",
         email="rohan@demo.local",
         password_hash=hash_password("diner123"),
         role="diner",

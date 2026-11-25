@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Calendar, LayoutGrid, Plus, Save, Star, Utensils } from "lucide-react";
+import { Calendar, LayoutGrid, Plus, Save, Utensils } from "lucide-react";
 import {
   AdminOverview,
   api,
@@ -207,23 +207,23 @@ export default function AdminDashboard({
     <div className="space-y-6">
       {/* Dedicated Restaurant Admin Banner */}
       {restro && (
-        <div className="rounded-xl border border-stone-200 bg-white overflow-hidden shadow-sm">
+        <div className="bg-white border border-[#E5DDD2] overflow-hidden">
           {restro.image_url && (
             <img
               src={restro.image_url}
               alt={restro.name}
-              className="h-36 w-full object-cover bg-stone-100"
+              className="h-40 w-full object-cover bg-[#F2EBE2]"
             />
           )}
-          <div className="p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-sky-700">
-                Restaurant Admin Portal
+              <span className="eyebrow text-[#6E1D2F]">
+                Restaurant admin portal
               </span>
-              <h1 className="text-xl font-bold text-stone-900">
+              <h1 className="text-2xl font-medium tracking-[-0.025em] text-[#1A1514]">
                 {restro.name}
               </h1>
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-[#6B5E57]">
                 {restro.area} · {restro.cuisine}
                 {restro.avg_rating !== null &&
                   ` · ★ ${restro.avg_rating} (${restro.review_count} reviews)`}
@@ -241,10 +241,10 @@ export default function AdminDashboard({
                 <button
                   key={key}
                   onClick={() => setTab(key)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+                  className={`rounded-[2px] px-3.5 py-2 text-xs font-medium cursor-pointer transition ${
                     tab === key
-                      ? "bg-stone-900 text-white"
-                      : "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50"
+                      ? "bg-[#6E1D2F] text-[#FAF6F0]"
+                      : "bg-[#FAF6F0] border border-[#E5DDD2] text-[#1A1514] hover:border-[#6E1D2F]"
                   }`}
                 >
                   {label}
@@ -609,7 +609,7 @@ export default function AdminDashboard({
 
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#6E1D2F] px-5 py-2 text-sm font-medium text-[#FAF6F0] hover:bg-[#531423] cursor-pointer"
             >
               <Save className="h-4 w-4" /> Save Dish
             </button>
@@ -738,7 +738,7 @@ export default function AdminDashboard({
             </div>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#6E1D2F] px-5 py-2 text-sm font-medium text-[#FAF6F0] hover:bg-[#531423] cursor-pointer"
             >
               <Save className="h-4 w-4" /> Save Ingredient
             </button>

@@ -29,9 +29,14 @@ def test_rule_based_recommendations_beat_popular_for_constrained_diner(client):
 def test_cold_start_new_user_gets_compliant_recommendations(client):
     reg = client.post(
         "/api/auth/register",
-        json={"email": "fresh_jain@demo.local", "password": "password123"},
+        json={
+            "username": "Fresh Jain",
+            "email": "fresh_jain@demo.local",
+            "password": "password123",
+        },
     )
     assert reg.status_code == 201
+    assert reg.json()["user"]["username"] == "Fresh Jain"
     hdr = {"Authorization": f"Bearer {reg.json()['access_token']}"}
 
     upd = client.patch(

@@ -1,13 +1,20 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers import auth, bookings, builder, menu, orders, recommend, reviews
 
-app = FastAPI(title="Nutrition-Based Restaurant App")
+app = FastAPI(title="K̇iLn")
+
+DEFAULT_CORS_REGEX = (
+    r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"
+    r"|^https://([a-z0-9-]+\.)*(trycloudflare\.com|ngrok-free\.app|ngrok-free\.dev|ngrok\.io|loca\.lt|devtunnels\.ms|github\.dev)$"
+)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_origin_regex=os.environ.get("CORS_ORIGIN_REGEX", DEFAULT_CORS_REGEX),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

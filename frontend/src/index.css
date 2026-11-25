@@ -1,2 +1,53 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cream: #FAF6F0;
+  --color-cream-dark: #F2EBE2;
+  --color-ivory: #FFFFFF;
+  --color-border-warm: #E5DDD2;
+  --color-wine: #6E1D2F;
+  --color-wine-dark: #531423;
+  --color-wine-soft: #F6ECEE;
+  --color-gold: #C5A059;
+  --color-ink: #1A1514;
+  --color-ink-muted: #6B5E57;
+  --color-sage: #2E6B4E;
+  --color-sage-soft: #ECF4EF;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  background-color: #FAF6F0;
+  color: #1A1514;
+}
+
+/* Signature notched editorial corner from UI_samples */
+.clip-notch {
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+}
+
+.clip-notch-sm {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Accessible focus outlines matching burgundy brand */
+:focus-visible {
+  outline: 2px solid #6E1D2F;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

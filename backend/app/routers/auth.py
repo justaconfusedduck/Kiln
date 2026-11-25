@@ -19,6 +19,7 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 def _user_out(user: User) -> UserOut:
     return UserOut(
         id=user.id,
+        username=user.username or user.email.split("@")[0],
         email=user.email,
         role=user.role,
         restaurant_id=user.restaurant_id,
@@ -33,7 +34,12 @@ def register(payload: AuthRegister, db: Session = Depends(get_db)):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, detail="Email already registered"
         )
-    user = User(email=email, password_hash=hash_password(payload.password), role="diner")
+    user = User(
+        username=payload.username.strip(),
+        email=email,
+        password_hash=hash_password(payload.password),
+        role="diner",
+    )
     db.add(user)
     db.commit()
     db.refresh(user)

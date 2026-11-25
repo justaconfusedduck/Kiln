@@ -1,6 +1,6 @@
-# Nutrition-Based Restaurant App (`NutriCanteen`)
+# K̇iLn
 
-Recipe-derived nutrition, explainable meal builder, customisation with immutable order snapshots, concurrency-safe floor-plan table booking, and rule-based recommendations.
+Recipe-derived nutrition, explainable meal builder, customisation with immutable order snapshots, concurrency-safe floor-plan table booking, and rule-based recommendations across multiple restaurants.
 
 > **Disclaimer:** All nutrient values are **estimates** calculated from ingredient recipes. Allergen exclusions rely strictly on **restaurant-verified** flags — unverified ingredients are never guessed and are blocked whenever allergen filters are active.
 

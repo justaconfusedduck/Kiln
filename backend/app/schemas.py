@@ -40,6 +40,7 @@ class RestaurantOut(BaseModel):
 
 # --- Auth ---
 class AuthRegister(BaseModel):
+    username: str = Field(min_length=2, max_length=80)
     email: str = Field(min_length=3, max_length=255)
     password: str = Field(min_length=6, max_length=128)
 
@@ -61,6 +62,7 @@ class PreferencesUpdate(BaseModel):
 
 class UserOut(BaseModel):
     id: int
+    username: str
     email: str
     role: str
     restaurant_id: int | None = None

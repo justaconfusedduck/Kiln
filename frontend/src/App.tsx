@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LogIn, LogOut, UtensilsCrossed } from "lucide-react";
+import { ArrowUpRight, LogOut, ShoppingBag, Sparkles } from "lucide-react";
 import { api, CartItem, Restaurant, User } from "./api";
 import AdminDashboard from "./pages/AdminDashboard";
 import Discover from "./pages/Discover";
@@ -96,6 +96,7 @@ export default function App() {
     setSelectedRestaurant(r);
     setAttachPlateOnBook(false);
     setPage(target);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const showRestroTabs =
@@ -105,31 +106,67 @@ export default function App() {
     ["discover", "Discover"],
     ...(showRestroTabs
       ? ([
-          ["menu", `Menu: ${selectedRestaurant.name}`],
-          ["booking", "Table Booking"],
+          ["menu", "Our menu"],
+          ["booking", "Table booking"],
         ] as [Page, string][])
       : []),
-    ["history", "History & Picks"],
-    ...(user?.role === "admin" ? ([["admin", "Admin"]] as [Page, string][]) : []),
+    ["history", "History & picks"],
+    ...(user?.role === "admin" ? ([["admin", "Admin portal"]] as [Page, string][]) : []),
   ];
 
+  const plateCount = plate.reduce((s, i) => s + i.quantity, 0);
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="border-b border-stone-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-6">
-            <button
-              onClick={() => {
-                setSelectedRestaurant(null);
-                setPage("discover");
-              }}
-              className="flex items-center gap-2 font-bold text-emerald-700"
-            >
-              <UtensilsCrossed className="h-5 w-5" />
-              <span>NutriCanteen</span>
-            </button>
-            <nav className="flex flex-wrap gap-2 text-sm">
-              {navItems.map(([key, label]) => (
+    <div className="min-h-screen flex flex-col bg-[#FAF6F0] text-[#1A1514]">
+      {/* Signature Top Announcement Strip */}
+      <div className="bg-[#6E1D2F] text-[#FAF6F0]">
+        <div className="mx-auto max-w-7xl px-6 h-9 flex items-center justify-between text-[11px] tracking-[0.04em]">
+          <span className="hidden sm:inline uppercase tracking-[0.14em] text-[10px] opacity-90">
+            Here&rsquo;s to mindful dining
+          </span>
+          <span className="flex items-center gap-2 font-medium mx-auto sm:mx-0">
+            <span>Recipe-derived nutrient estimates</span>
+            <Sparkles className="h-3 w-3 text-[#C5A059]" aria-hidden="true" />
+            <span className="hidden md:inline opacity-90">
+              Allergens restaurant-verified
+            </span>
+          </span>
+          <button
+            onClick={() => {
+              setSelectedRestaurant(null);
+              setPage("discover");
+            }}
+            className="hidden sm:inline-flex items-center gap-1 opacity-90 hover:opacity-100 cursor-pointer transition"
+          >
+            Find a table <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      {/* Editorial Navigation Bar */}
+      <header className="sticky top-0 z-40 bg-[#FAF6F0]/95 backdrop-blur-sm border-b border-[#E5DDD2]">
+        <div className="mx-auto max-w-7xl px-6 h-20 flex items-center justify-between gap-4">
+          {/* Left Wordmark */}
+          <button
+            onClick={() => {
+              setSelectedRestaurant(null);
+              setPage("discover");
+            }}
+            className="text-left group cursor-pointer shrink-0"
+          >
+            <div className="text-[26px] leading-none font-bold tracking-[-0.045em] text-[#1A1514] group-hover:text-[#6E1D2F] transition">
+              K̇iLn
+            </div>
+            <div className="mt-1 text-[9px] font-medium tracking-[0.26em] uppercase text-[#6B5E57]">
+              Fresh · Measured
+            </div>
+          </button>
+
+          {/* Center Nav */}
+          <nav className="hidden md:flex items-center gap-7 text-[13px] font-medium">
+            {navItems.map(([key, label]) => {
+              const active = page === key;
+              return (
                 <button
                   key={key}
                   onClick={() => {
@@ -140,44 +177,92 @@ export default function App() {
                     }
                     setPage(key);
                   }}
-                  className={`rounded-lg px-3 py-1.5 font-medium ${
-                    page === key
-                      ? "bg-emerald-50 text-emerald-800"
-                      : "text-stone-600 hover:bg-stone-100"
+                  className={`relative py-1 cursor-pointer transition ${
+                    active
+                      ? "text-[#6E1D2F]"
+                      : "text-[#1A1514]/80 hover:text-[#6E1D2F]"
                   }`}
                 >
                   {label}
+                  {active && (
+                    <span className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#6E1D2F]" />
+                  )}
                 </button>
-              ))}
-            </nav>
-          </div>
+              );
+            })}
+          </nav>
 
-          <div className="flex items-center gap-2">
-            {user ? (
-              <div className="flex items-center gap-2 text-xs">
-                <span className="text-stone-600">
-                  {user.email} ({user.role})
+          {/* Right Actions */}
+          <div className="flex items-center gap-3">
+            {plateCount > 0 && selectedRestaurant && (
+              <button
+                onClick={() => setPage("menu")}
+                aria-label={`View plate with ${plateCount} items`}
+                className="relative p-2 text-[#1A1514] hover:text-[#6E1D2F] cursor-pointer transition"
+              >
+                <ShoppingBag className="h-5 w-5 stroke-[1.6]" />
+                <span className="absolute -top-0.5 -right-0.5 h-4 min-w-[16px] rounded-full bg-[#6E1D2F] text-[#FAF6F0] text-[10px] font-semibold flex items-center justify-center px-1">
+                  {plateCount}
                 </span>
+              </button>
+            )}
+
+            {user ? (
+              <div className="flex items-center gap-3">
+                <div className="hidden sm:block text-right leading-tight">
+                  <div className="text-[12px] font-medium text-[#1A1514]">
+                    {user.username || user.email.split("@")[0]}
+                  </div>
+                  <div className="text-[10px] uppercase tracking-[0.12em] text-[#6B5E57]">
+                    {user.role}
+                  </div>
+                </div>
                 <button
                   onClick={logout}
-                  className="inline-flex items-center gap-1 rounded-lg border border-stone-200 px-2.5 py-1 hover:bg-stone-100"
+                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#1A1514]/20 px-3.5 py-2 text-[12px] font-medium text-[#1A1514] hover:border-[#6E1D2F] hover:text-[#6E1D2F] cursor-pointer transition"
                 >
-                  <LogOut className="h-3.5 w-3.5" /> Logout
+                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Logout</span>
                 </button>
               </div>
             ) : (
               <button
                 onClick={() => redirectToLogin(page)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-stone-800"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#6E1D2F] px-5 py-2.5 text-[13px] font-medium text-[#FAF6F0] hover:bg-[#531423] cursor-pointer transition"
               >
-                <LogIn className="h-3.5 w-3.5" /> Login
+                <span>Sign in</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             )}
           </div>
         </div>
+
+        {/* Mobile Nav Row */}
+        <div className="md:hidden border-t border-[#E5DDD2] px-4 py-2 flex items-center gap-4 overflow-x-auto text-xs font-medium">
+          {navItems.map(([key, label]) => (
+            <button
+              key={key}
+              onClick={() => {
+                if (key === "discover") setSelectedRestaurant(null);
+                if (key === "history" && !token) {
+                  redirectToLogin("history");
+                  return;
+                }
+                setPage(key);
+              }}
+              className={`shrink-0 py-1 cursor-pointer ${
+                page === key
+                  ? "text-[#6E1D2F] border-b border-[#6E1D2F]"
+                  : "text-[#6B5E57]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-8 sm:py-10">
         {page === "login" && (
           <LoginPage
             onSuccess={handleLoginSuccess}
@@ -246,6 +331,22 @@ export default function App() {
           />
         )}
       </main>
+
+      <footer className="border-t border-[#E5DDD2] bg-[#FAF6F0]">
+        <div className="mx-auto max-w-7xl px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px] text-[#6B5E57]">
+          <div>
+            <span className="font-bold tracking-[-0.03em] text-[#1A1514] text-sm mr-2">
+              K̇iLn
+            </span>
+            <span>
+              Made fresh, measured honestly. Ask staff about allergies anytime.
+            </span>
+          </div>
+          <div className="text-[11px] uppercase tracking-[0.14em]">
+            Nutrient values are recipe-derived estimates
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { BuilderRequest } from "../api";
 
-const ALLERGENS = ["dairy", "nuts", "soy", "gluten", "egg"];
+const ALLERGENS = ["dairy", "nuts", "soy", "gluten", "egg", "fish"];
 
 interface Props {
   onSubmit: (req: BuilderRequest) => void;
@@ -14,8 +14,8 @@ interface Props {
 export default function MealBuilderForm({
   onSubmit,
   loading,
-  title = "Meal Builder",
-  submitLabel = "Suggest Meals",
+  title = "Build around your goals.",
+  submitLabel = "Suggest meals",
 }: Props) {
   const [diet, setDiet] = useState<BuilderRequest["diet"]>("veg");
   const [excluded, setExcluded] = useState<string[]>([]);
@@ -49,22 +49,35 @@ export default function MealBuilderForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm space-y-4"
+      className="bg-white border border-[#E5DDD2] p-6 sm:p-8 space-y-6"
     >
-      <div className="flex items-center gap-2">
-        <Sparkles className="h-5 w-5 text-emerald-600" />
-        <h2 className="text-lg font-semibold">{title}</h2>
+      <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#E5DDD2] pb-4">
+        <div>
+          <div className="eyebrow text-[#6E1D2F] mb-1">
+            Hard rules first · preferences second
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#1A1514]">
+            {title}
+          </h2>
+        </div>
+        <span className="text-[11px] text-[#6B5E57]">
+          All nutrients are recipe-derived estimates
+        </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         <div>
-          <label className="block text-xs font-medium text-stone-600 mb-1">
-            Hard Rule: Diet
+          <label
+            htmlFor="mb-diet"
+            className="eyebrow block text-[#6B5E57] mb-2"
+          >
+            Hard rule · Diet
           </label>
           <select
+            id="mb-diet"
             value={diet}
             onChange={(e) => setDiet(e.target.value as BuilderRequest["diet"])}
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+            className="w-full rounded-[2px] border border-[#E5DDD2] bg-[#FAF6F0]/60 px-3 py-2.5 text-sm text-[#1A1514] focus:border-[#6E1D2F] focus:outline-none"
           >
             <option value="any">Any</option>
             <option value="veg">Vegetarian</option>
@@ -75,29 +88,37 @@ export default function MealBuilderForm({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-stone-600 mb-1">
-            Hard Rule: Max Budget (₹)
+          <label
+            htmlFor="mb-budget"
+            className="eyebrow block text-[#6B5E57] mb-2"
+          >
+            Hard rule · Max Budget (₹)
           </label>
           <input
+            id="mb-budget"
             type="number"
             min={20}
             step={10}
             value={budgetRs}
             onChange={(e) => setBudgetRs(Number(e.target.value))}
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+            className="w-full rounded-[2px] border border-[#E5DDD2] bg-[#FAF6F0]/60 px-3 py-2.5 text-sm text-[#1A1514] focus:border-[#6E1D2F] focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-stone-600 mb-1">
-            Preference: Spice
+          <label
+            htmlFor="mb-spice"
+            className="eyebrow block text-[#6B5E57] mb-2"
+          >
+            Preference · Spice
           </label>
           <select
+            id="mb-spice"
             value={spice}
             onChange={(e) =>
               setSpice(e.target.value as "" | "mild" | "medium" | "spicy")
             }
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+            className="w-full rounded-[2px] border border-[#E5DDD2] bg-[#FAF6F0]/60 px-3 py-2.5 text-sm text-[#1A1514] focus:border-[#6E1D2F] focus:outline-none"
           >
             <option value="">No preference</option>
             <option value="mild">Mild</option>
@@ -108,8 +129,8 @@ export default function MealBuilderForm({
       </div>
 
       <div>
-        <span className="block text-xs font-medium text-stone-600 mb-1.5">
-          Hard Rule: Exclude Verified Allergens
+        <span className="eyebrow block text-[#6B5E57] mb-2">
+          Hard rule · Exclude verified allergens
         </span>
         <div className="flex flex-wrap gap-2">
           {ALLERGENS.map((a) => {
@@ -118,11 +139,12 @@ export default function MealBuilderForm({
               <button
                 key={a}
                 type="button"
+                aria-pressed={active}
                 onClick={() => toggleAllergen(a)}
-                className={`rounded-full px-3 py-1 text-xs font-medium border transition ${
+                className={`rounded-[2px] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] border cursor-pointer transition ${
                   active
-                    ? "bg-red-600 text-white border-red-600"
-                    : "bg-stone-50 text-stone-700 border-stone-300 hover:bg-stone-100"
+                    ? "bg-[#6E1D2F] text-[#FAF6F0] border-[#6E1D2F]"
+                    : "bg-[#FAF6F0] text-[#1A1514] border-[#E5DDD2] hover:border-[#6E1D2F]"
                 }`}
               >
                 {active ? `No ${a}` : a}
@@ -132,50 +154,60 @@ export default function MealBuilderForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-medium text-stone-600 mb-1">
-            Target Min Protein (g, est.)
+          <label
+            htmlFor="mb-protein"
+            className="eyebrow block text-[#6B5E57] mb-2"
+          >
+            Target min protein (g, est.)
           </label>
           <input
+            id="mb-protein"
             type="number"
             min={0}
             placeholder="e.g. 30"
             value={minProtein}
             onChange={(e) => setMinProtein(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+            className="w-full rounded-[2px] border border-[#E5DDD2] bg-[#FAF6F0]/60 px-3 py-2.5 text-sm text-[#1A1514] focus:border-[#6E1D2F] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-stone-600 mb-1">
-            Target Max Calories (kcal, est.)
+          <label
+            htmlFor="mb-cal"
+            className="eyebrow block text-[#6B5E57] mb-2"
+          >
+            Target max calories (kcal, est.)
           </label>
           <input
+            id="mb-cal"
             type="number"
             min={0}
             placeholder="e.g. 650"
             value={maxCalories}
             onChange={(e) => setMaxCalories(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+            className="w-full rounded-[2px] border border-[#E5DDD2] bg-[#FAF6F0]/60 px-3 py-2.5 text-sm text-[#1A1514] focus:border-[#6E1D2F] focus:outline-none"
           />
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div className="flex gap-4 text-sm">
-          <label className="flex items-center gap-1.5 cursor-pointer">
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#E5DDD2]">
+        <div className="flex flex-wrap gap-5 text-[13px] text-[#1A1514]">
+          <label className="flex items-center gap-2 cursor-pointer">
             <input
               type="checkbox"
               checked={highProtein}
               onChange={(e) => setHighProtein(e.target.checked)}
+              className="accent-[#6E1D2F]"
             />
             High protein
           </label>
-          <label className="flex items-center gap-1.5 cursor-pointer">
+          <label className="flex items-center gap-2 cursor-pointer">
             <input
               type="checkbox"
               checked={lighter}
               onChange={(e) => setLighter(e.target.checked)}
+              className="accent-[#6E1D2F]"
             />
             Lighter meal
           </label>
@@ -184,12 +216,12 @@ export default function MealBuilderForm({
         <button
           type="submit"
           disabled={loading}
-          className="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-[2px] bg-[#6E1D2F] px-6 py-2.5 text-[13px] font-medium text-[#FAF6F0] hover:bg-[#531423] disabled:opacity-50 cursor-pointer transition"
         >
-          {loading ? "Building..." : submitLabel}
+          <span>{loading ? "Finding matches..." : submitLabel}</span>
+          {!loading && <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
         </button>
       </div>
     </form>
   );
 }
-

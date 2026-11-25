@@ -12,3 +12,6 @@ dist/
 .env
 
 ToDo 
+UI_samples/
+.imp_texts
+PROJECT_DEEP_DIVE.md
