@@ -11,7 +11,14 @@ dist/
 # Env
 .env
 
+# Plans
 ToDo 
-UI_samples/
-.imp_texts
+AGENT_PLAN.md 
+DESIGN.md 
+Nutrition-Based Restaurant App Project Plan.md
 PROJECT_DEEP_DIVE.md
+
+# Misc
+.imp_texts
+.agents/
+UI_samples/
